@@ -1,0 +1,94 @@
+core_pool:
+  tech:
+  - AAPL, MSFT, GOOGL, AMZN, META, NVDA, TSLA, AMD, INTC, AVGO
+  - CRM, ADBE, ORCL, NOW, SNOW, PLTR, MU, MRVL, QCOM, AMAT
+  - NFLX, UBER, SHOP, COIN, CRWD, PANW, ZS, DDOG, NET
+  - BABA, VRT
+  - INTU
+  - COHR
+  - WDC
+  - APP
+  - STX
+  - MSTR
+  - GLW
+  - CSCO
+  - AKAM
+  - CIEN
+  - SATS
+  - TER
+  - ACN
+  - APH
+  - IBM
+  - VZ
+  - ARM
+  - SMCI
+  - ANET
+  - FICO
+  - FTNT
+  - CDNS
+  - T
+  - TMUS
+  - WDAY
+  - DELL
+  - SNPS
+  - ADP
+  - ADSK
+  - LYV
+  - CMCSA
+  - WBD
+  - HPQ
+  semiconductors:
+  - ASML, LRCX, KLAC, ON, MPWR, MCHP, TXN, ADI, NXPI, SWKS
+  - LITE, SNDK
+  healthcare:
+  - UNH, JNJ, LLY, PFE, ABBV, MRK, TMO, ABT, DHR, BMY
+  - ISRG, VRTX, REGN, GILD, AMGN, MDT, SYK, BDX, EW, ZTS
+  - BSX
+  - CVS
+  - MCK
+  financials:
+  - JPM, BAC, GS, MS, V, MA, BRK B, C, WFC, AXP
+  - SCHW, BLK, ICE, CME, SPGI, MCO, AON, TFC, USB
+  - CRCL
+  - HOOD
+  - AJG
+  - PGR
+  - PYPL
+  - HBAN
+  consumer:
+  - COST, WMT, HD, NKE, SBUX, MCD, PG, KO, PEP, DIS
+  - LULU, TGT, LOW, BKNG, MAR, HLT, CMG, YUM, ABNB
+  - AZO
+  - SYY
+  - PM
+  - ROST
+  - MELI
+  - CVNA
+  - STZ
+  - TJX
+  - DHI
+  - CCL
+  - F
+  - NCLH
+  energy:
+  - XOM, CVX, COP, SLB, EOG, MPC, VLO, OXY, DVN
+  - LEU
+  - FANG
+  - TPL
+  industrials:
+  - CAT, DE, UNP, HON, GE, BA, RTX, LMT, MMM, UPS
+  - FDX, WM, RSG, ETN, ITW, EMR, ROK, CARR, OTIS, GD
+  - GEV
+  - AXON
+  - TT
+  - DAL
+  alternatives:
+  - IBIT, GDX
+  - FCX
+  - NEM
+  - CEG
+  - CRH
+  - LIN
+  - AMT
+  - PLD
+nasdaq100_fill: true

@@ -1,0 +1,81 @@
+# advisory/config/advisory_settings.yaml — Advisory 系统配置
+regime_weights:
+  TRENDING_UP:
+    trend_momentum: 1.0
+    high52w_breakout: 1.0
+    mean_reversion: 0.8
+    fundamental_tech: 1.0
+  TRENDING_DOWN:
+    trend_momentum: 1.3
+    high52w_breakout: 0.8
+    mean_reversion: 0.2
+    fundamental_tech: 1.0
+  HIGH_VOL:
+    trend_momentum: 0.7
+    high52w_breakout: 0.7
+    mean_reversion: 1.5
+    fundamental_tech: 1.2
+  RANGING:
+    trend_momentum: 0.8
+    high52w_breakout: 1.0
+    mean_reversion: 1.5
+    fundamental_tech: 1.0
+  UNKNOWN:
+    trend_momentum: 1.0
+    high52w_breakout: 1.0
+    mean_reversion: 1.0
+    fundamental_tech: 1.0
+
+account:
+  initial_equity: 1000000
+  currency: "USD"
+
+risk:
+  risk_per_trade: 0.015      # 1.5% 每笔风险（长期持仓止损更宽，且为虚拟组合）
+  max_position_pct: 0.10     # 单只最大 10%
+  max_positions: 20           # 最多 20 只（扩展池后需更多仓位）
+  max_sector_positions: 4     # 同行业最多 4 只（配合扩展池）
+  max_daily_candidates: 10    # 每日最多推荐 10 只
+  resonance_multiplier: 1.5   # 2+策略同时BUY时仓位放大倍数
+  sector_rs_filter: false      # 行业RS过滤（已测试：过滤太严格，Sharpe 下降）
+  market_filter: false          # SPY大盘过滤（已测试：过滤太严格，Sharpe 下降）
+
+scoring:
+  min_composite_score: 60     # 最低综合分
+  single_strategy_candidate: 70    # 单策略 score>=70 + BUY 即可入选候选
+  strong_recommend_composite: 80   # 综合分>=80 标记"强烈推荐"
+  strong_recommend_single: 85      # 单策略>=85 也标记"强烈推荐"
+  min_buy_count: 2             # 至少N个策略发出BUY才可入选（多策略共识门槛）
+
+report:
+  output_dir: "advisory/output"
+  terminal_width: 60
+
+reporting:
+  max_strategy_signals: 10  # J2/N2M3 每个策略最多展示 N 条（按量比/R倍数排序）
+
+volatility_scaling:
+  enabled: true
+  baseline_atr_pct: 0.02       # 基准 ATR% (2%)，低于此为正常波动
+  max_atr_pct: 0.06            # ATR% 超过 6% 时仓位缩至最小
+  min_scale: 0.3               # 最小缩放因子（高波动标的仓位最低 30%）
+  # 注：scale = baseline / max(atr_pct, baseline)，夹在 [min_scale, 1.0]
+
+trading_costs:
+  slippage_pct: 0.0005          # 0.05% 单边滑点
+  commission_per_share: 0.005   # $0.005/股 手续费（IB 美股费率）
+
+data:
+  lookback_days: 500          # 日线回溯天数（H52W需270+交易日，500日历天≈350交易日）
+  fundamental_refresh: "weekly"
+  fundamentals_mode: "historical"   # 回测基本面模式: historical（无前视偏差）| current | none
+  score_retention_days: 180   # 评分数据保留天数
+  primary_source: "yfinance"  # 主数据源（yfinance | ib）
+  ib_fallback: true           # yfinance 失败时尝试 IB
+  regime_symbols: ["SPY", "^VIX"]   # 市场状态计算所需标的
+
+pool_management:
+  removal_watch_days: 90
+  removal_candidate_days: 180
+  addition_discovery_count: 3
+  addition_observe_days: 30

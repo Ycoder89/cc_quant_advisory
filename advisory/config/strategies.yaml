@@ -1,0 +1,67 @@
+# advisory/config/strategies.yaml — 策略权重和参数
+weights:
+  trend_momentum: 0.30
+  high52w_breakout: 0.25
+  mean_reversion: 0.20
+  fundamental_tech: 0.25
+
+trend_momentum:
+  ema_fast: 20
+  ema_slow: 50
+  ema_trend: 200
+  adx_period: 14
+  adx_min: 20
+  adx_strong: 30
+  pullback_pct: 0.03
+  atr_period: 14
+  tp_atr_mult: 3.0
+  sl_atr_mult: 1.0
+  max_stop_pct: 0.12   # 止损最多偏离入场价 12%（防止极端行情下止损失真）
+  max_hold_days: 40
+
+high52w_breakout:
+  high_52w_pct: 0.95
+  near_high_pct: 0.98
+  consolidation_days: 10
+  volume_mult: 1.5
+  atr_period: 14
+  tp_atr_mult: 4.0
+  sl_atr_mult: 0.5
+  max_hold_days_no_new_high: 30
+
+mean_reversion:
+  rsi_period: 14
+  rsi_oversold: 30
+  rsi_extreme: 20
+  rsi2_period: 2              # RSI(2) 极短期超卖
+  rsi2_extreme: 10            # RSI(2) <= 10 额外加分
+  rsi2_bonus: 10              # RSI(2) 加分值
+  bb_period: 20
+  bb_std: 2
+  sma200_period: 200
+  volume_mult: 2.0
+  vol_panic_mult: 2.0
+  atr_period: 14
+  sl_atr_mult: 2.0
+  max_hold_days: 10
+  rsi_exit: 50
+  buy_threshold: 50           # 降低 60→50
+  rsi_oversold_score: 30      # 提升 25→30
+  sma200_above_half_score: 7  # SMA200向下但价格在其上方
+  regime_trending_up_bonus: 5 # TRENDING_UP 额外加分
+
+fundamental_tech:
+  revenue_growth_min: 0.10
+  roe_min: 0.15
+  profit_margin_min: 0.10
+  pe_max: 30
+  market_cap_min: 20000000000
+  sma200_period: 200
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  atr_period: 14
+  tp_atr_mult: 3.0
+  sl_atr_mult: 1.0
+  max_hold_days: 60
+  buy_threshold: 55              # 提高至55（减少噪声信号）
